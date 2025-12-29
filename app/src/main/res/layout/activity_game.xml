@@ -1,0 +1,424 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/background"
+    tools:context=".GameActivity">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="16dp">
+
+        <!-- Header -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:layout_marginBottom="16dp">
+
+            <Button
+                android:id="@+id/backButton"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="بازگشت"
+                android:textSize="14sp" />
+
+            <TextView
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="بازی حدس کلمه"
+                android:textSize="20sp"
+                android:textStyle="bold"
+                android:textColor="@color/primary"
+                android:gravity="center" />
+
+            <View
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content" />
+
+        </LinearLayout>
+
+        <!-- Score and Mistakes -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:layout_marginBottom="16dp">
+
+            <TextView
+                android:id="@+id/scoreTextView"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="امتیاز: 0"
+                android:textSize="16sp"
+                android:textStyle="bold"
+                android:textColor="@color/black"
+                android:gravity="center" />
+
+            <TextView
+                android:id="@+id/mistakesTextView"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="خطاها: 0/6"
+                android:textSize="16sp"
+                android:textStyle="bold"
+                android:textColor="@color/black"
+                android:gravity="center" />
+
+        </LinearLayout>
+
+        <!-- Category and Hint -->
+        <TextView
+            android:id="@+id/categoryTextView"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="دسته‌بندی: ---"
+            android:textSize="14sp"
+            android:textColor="@color/primary"
+            android:layout_marginBottom="8dp" />
+
+        <TextView
+            android:id="@+id/hintTextView"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="راهنما: ---"
+            android:textSize="14sp"
+            android:textColor="@color/accent"
+            android:layout_marginBottom="24dp" />
+
+        <!-- Word Display -->
+        <TextView
+            android:id="@+id/wordDisplayTextView"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="_ _ _ _ _"
+            android:textSize="32sp"
+            android:textStyle="bold"
+            android:textColor="@color/black"
+            android:gravity="center"
+            android:letterSpacing="0.2"
+            android:layout_marginBottom="32dp"
+            android:padding="16dp"
+            android:background="@android:color/white" />
+
+        <!-- Letter Buttons Grid -->
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="حروف را انتخاب کنید:"
+            android:textSize="16sp"
+            android:textStyle="bold"
+            android:textColor="@color/black"
+            android:layout_marginBottom="12dp" />
+
+        <GridLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:columnCount="6"
+            android:layout_marginBottom="8dp">
+
+            <!-- Persian Letters Row 1 -->
+            <Button
+                android:id="@+id/letterButton0"
+                android:layout_width="0dp"
+                android:layout_height="48dp"
+                android:layout_columnWeight="1"
+                android:layout_margin="2dp"
+                android:text="ا"
+                android:textSize="18sp" />
+
+            <Button
+                android:id="@+id/letterButton1"
+                android:layout_width="0dp"
+                android:layout_height="48dp"
+                android:layout_columnWeight="1"
+                android:layout_margin="2dp"
+                android:text="ب"
+                android:textSize="18sp" />
+
+            <Button
+                android:id="@+id/letterButton2"
+                android:layout_width="0dp"
+                android:layout_height="48dp"
+                android:layout_columnWeight="1"
+                android:layout_margin="2dp"
+                android:text="پ"
+                android:textSize="18sp" />
+
+            <Button
+                android:id="@+id/letterButton3"
+                android:layout_width="0dp"
+                android:layout_height="48dp"
+                android:layout_columnWeight="1"
+                android:layout_margin="2dp"
+                android:text="ت"
+                android:textSize="18sp" />
+
+            <Button
+                android:id="@+id/letterButton4"
+                android:layout_width="0dp"
+                android:layout_height="48dp"
+                android:layout_columnWeight="1"
+                android:layout_margin="2dp"
+                android:text="ث"
+                android:textSize="18sp" />
+
+            <Button
+                android:id="@+id/letterButton5"
+                android:layout_width="0dp"
+                android:layout_height="48dp"
+                android:layout_columnWeight="1"
+                android:layout_margin="2dp"
+                android:text="ج"
+                android:textSize="18sp" />
+
+            <!-- Persian Letters Row 2 -->
+            <Button
+                android:id="@+id/letterButton6"
+                android:layout_width="0dp"
+                android:layout_height="48dp"
+                android:layout_columnWeight="1"
+                android:layout_margin="2dp"
+                android:text="چ"
+                android:textSize="18sp" />
+
+            <Button
+                android:id="@+id/letterButton7"
+                android:layout_width="0dp"
+                android:layout_height="48dp"
+                android:layout_columnWeight="1"
+                android:layout_margin="2dp"
+                android:text="ح"
+                android:textSize="18sp" />
+
+            <Button
+                android:id="@+id/letterButton8"
+                android:layout_width="0dp"
+                android:layout_height="48dp"
+                android:layout_columnWeight="1"
+                android:layout_margin="2dp"
+                android:text="خ"
+                android:textSize="18sp" />
+
+            <Button
+                android:id="@+id/letterButton9"
+                android:layout_width="0dp"
+                android:layout_height="48dp"
+                android:layout_columnWeight="1"
+                android:layout_margin="2dp"
+                android:text="د"
+                android:textSize="18sp" />
+
+            <Button
+                android:id="@+id/letterButton10"
+                android:layout_width="0dp"
+                android:layout_height="48dp"
+                android:layout_columnWeight="1"
+                android:layout_margin="2dp"
+                android:text="ذ"
+                android:textSize="18sp" />
+
+            <Button
+                android:id="@+id/letterButton11"
+                android:layout_width="0dp"
+                android:layout_height="48dp"
+                android:layout_columnWeight="1"
+                android:layout_margin="2dp"
+                android:text="ر"
+                android:textSize="18sp" />
+
+            <!-- Persian Letters Row 3 -->
+            <Button
+                android:id="@+id/letterButton12"
+                android:layout_width="0dp"
+                android:layout_height="48dp"
+                android:layout_columnWeight="1"
+                android:layout_margin="2dp"
+                android:text="ز"
+                android:textSize="18sp" />
+
+            <Button
+                android:id="@+id/letterButton13"
+                android:layout_width="0dp"
+                android:layout_height="48dp"
+                android:layout_columnWeight="1"
+                android:layout_margin="2dp"
+                android:text="ژ"
+                android:textSize="18sp" />
+
+            <Button
+                android:id="@+id/letterButton14"
+                android:layout_width="0dp"
+                android:layout_height="48dp"
+                android:layout_columnWeight="1"
+                android:layout_margin="2dp"
+                android:text="س"
+                android:textSize="18sp" />
+
+            <Button
+                android:id="@+id/letterButton15"
+                android:layout_width="0dp"
+                android:layout_height="48dp"
+                android:layout_columnWeight="1"
+                android:layout_margin="2dp"
+                android:text="ش"
+                android:textSize="18sp" />
+
+            <Button
+                android:id="@+id/letterButton16"
+                android:layout_width="0dp"
+                android:layout_height="48dp"
+                android:layout_columnWeight="1"
+                android:layout_margin="2dp"
+                android:text="ص"
+                android:textSize="18sp" />
+
+            <Button
+                android:id="@+id/letterButton17"
+                android:layout_width="0dp"
+                android:layout_height="48dp"
+                android:layout_columnWeight="1"
+                android:layout_margin="2dp"
+                android:text="ض"
+                android:textSize="18sp" />
+
+            <!-- Persian Letters Row 4 -->
+            <Button
+                android:id="@+id/letterButton18"
+                android:layout_width="0dp"
+                android:layout_height="48dp"
+                android:layout_columnWeight="1"
+                android:layout_margin="2dp"
+                android:text="ط"
+                android:textSize="18sp" />
+
+            <Button
+                android:id="@+id/letterButton19"
+                android:layout_width="0dp"
+                android:layout_height="48dp"
+                android:layout_columnWeight="1"
+                android:layout_margin="2dp"
+                android:text="ظ"
+                android:textSize="18sp" />
+
+            <Button
+                android:id="@+id/letterButton20"
+                android:layout_width="0dp"
+                android:layout_height="48dp"
+                android:layout_columnWeight="1"
+                android:layout_margin="2dp"
+                android:text="ع"
+                android:textSize="18sp" />
+
+            <Button
+                android:id="@+id/letterButton21"
+                android:layout_width="0dp"
+                android:layout_height="48dp"
+                android:layout_columnWeight="1"
+                android:layout_margin="2dp"
+                android:text="غ"
+                android:textSize="18sp" />
+
+            <Button
+                android:id="@+id/letterButton22"
+                android:layout_width="0dp"
+                android:layout_height="48dp"
+                android:layout_columnWeight="1"
+                android:layout_margin="2dp"
+                android:text="ف"
+                android:textSize="18sp" />
+
+            <Button
+                android:id="@+id/letterButton23"
+                android:layout_width="0dp"
+                android:layout_height="48dp"
+                android:layout_columnWeight="1"
+                android:layout_margin="2dp"
+                android:text="ق"
+                android:textSize="18sp" />
+
+            <!-- Persian Letters Row 5 -->
+            <Button
+                android:id="@+id/letterButton24"
+                android:layout_width="0dp"
+                android:layout_height="48dp"
+                android:layout_columnWeight="1"
+                android:layout_margin="2dp"
+                android:text="ک"
+                android:textSize="18sp" />
+
+            <Button
+                android:id="@+id/letterButton25"
+                android:layout_width="0dp"
+                android:layout_height="48dp"
+                android:layout_columnWeight="1"
+                android:layout_margin="2dp"
+                android:text="گ"
+                android:textSize="18sp" />
+
+            <Button
+                android:id="@+id/letterButton26"
+                android:layout_width="0dp"
+                android:layout_height="48dp"
+                android:layout_columnWeight="1"
+                android:layout_margin="2dp"
+                android:text="ل"
+                android:textSize="18sp" />
+
+            <Button
+                android:id="@+id/letterButton27"
+                android:layout_width="0dp"
+                android:layout_height="48dp"
+                android:layout_columnWeight="1"
+                android:layout_margin="2dp"
+                android:text="م"
+                android:textSize="18sp" />
+
+            <Button
+                android:id="@+id/letterButton28"
+                android:layout_width="0dp"
+                android:layout_height="48dp"
+                android:layout_columnWeight="1"
+                android:layout_margin="2dp"
+                android:text="ن"
+                android:textSize="18sp" />
+
+            <Button
+                android:id="@+id/letterButton29"
+                android:layout_width="0dp"
+                android:layout_height="48dp"
+                android:layout_columnWeight="1"
+                android:layout_margin="2dp"
+                android:text="و"
+                android:textSize="18sp" />
+
+            <!-- Persian Letters Row 6 -->
+            <Button
+                android:id="@+id/letterButton30"
+                android:layout_width="0dp"
+                android:layout_height="48dp"
+                android:layout_columnWeight="1"
+                android:layout_margin="2dp"
+                android:text="ه"
+                android:textSize="18sp" />
+
+            <Button
+                android:id="@+id/letterButton31"
+                android:layout_width="0dp"
+                android:layout_height="48dp"
+                android:layout_columnWeight="1"
+                android:layout_margin="2dp"
+                android:text="ی"
+                android:textSize="18sp" />
+
+        </GridLayout>
+
+    </LinearLayout>
+
+</ScrollView>
